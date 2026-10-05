@@ -19,3 +19,7 @@ class UnsafeArchiveMemberError(RetrosheetError):
 
 class ArchiveTooLargeError(InvalidArchiveError):
     """A zip holds more members or more data than any Retrosheet archive should (zip-bomb guard)."""
+
+
+class SeasonNotFoundError(RetrosheetError):
+    """Retrosheet has no event files for the requested season."""

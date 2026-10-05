@@ -89,6 +89,16 @@ class Client:
             raise IntegrityError(f"{data} does not match its recorded metadata")
         return None
 
+    def verify(self, data: Path) -> None:
+        """Raise IntegrityError unless ``data`` still matches the SHA-256 recorded when fetched."""
+        meta = data.with_name(data.name + ".json")
+        try:
+            art = Artifact.from_json(meta.read_text())
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise IntegrityError(f"{data}: record missing or unreadable") from exc
+        if not data.is_file() or _sha256_file(data) != art.sha256:
+            raise IntegrityError(f"{data} does not match its recorded SHA-256")
+
     def download(
         self, res: Resource, *, force: bool = False, refetch_on_mismatch: bool = True
     ) -> Artifact:
