@@ -74,7 +74,7 @@ def test_cli_ingest_with_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
         ],
     )
     assert result.exit_code == 0
-    assert "source: github" in result.output
+    assert "source: github" in " ".join(result.output.split())  # a long path wraps across lines
     mock_to_duckdb.assert_called_once()
     assert mock_to_duckdb.call_args[1]["source"] == "github"
 
