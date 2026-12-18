@@ -6,7 +6,7 @@ readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE", "COPYING-chadwick"]
 requires-python = ">=3.11"
-authors = [{ name = "C. B. Winslow" }]
+authors = [{ name = "Blaine Winslow" }]
 keywords = ["baseball", "retrosheet", "sabermetrics", "chadwick", "duckdb", "parquet", "play-by-play", "dlt"]
 classifiers = [
   "Development Status :: 4 - Beta",

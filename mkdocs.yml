@@ -1,6 +1,6 @@
 site_name: retrosheetpy
 site_description: Fast, modular, and strongly-typed Retrosheet baseball data downloader, parser, and database ingestor.
-site_author: C. B. Winslow
+site_author: Blaine Winslow
 site_url: https://cbwinslow.github.io/retrosheetpy/
 repo_url: https://github.com/cbwinslow/retrosheetpy
 repo_name: cbwinslow/retrosheetpy
